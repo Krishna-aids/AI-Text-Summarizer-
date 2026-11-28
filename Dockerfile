@@ -24,7 +24,6 @@ tokenizer.save_pretrained('backend/model'); \
 model.save_pretrained('backend/model')"
 
 # Expose HF Spaces port (must be 7860)
-EXPOSE 7860
+EXPOSE 10000
 
-# Start the Flask server
-CMD ["python", "backend/app.py"]
+CMD ["sh", "-c", "cd /app/backend && exec gunicorn app:app --bind 0.0.0.0:${PORT:-10000} --workers 1 --threads 2 --timeout 120"]
